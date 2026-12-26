@@ -8,7 +8,7 @@ The gray blocks are the answers, as plain text, because the form shows no Markdo
 
 The project is still changing, so the version is left open. `{TAG}` stands for the tag to judge and `{RUN}` for the number of its `gds` run. Both get their values at the very end:
 
-1. **Refresh the numbers and the text.** From [evidence.md](evidence.md): 37 of 37, 16 of 19, 55 of 56, 81.9 million, 638, 28 and 24 formal, 527 of 527, 207 of 207, 54, 61, 508 of 508. From section 6 of the [write-up](writeup.md): slack, maximum clock and open warnings. Check that the answers still describe the project.
+1. **Refresh the numbers and the text.** From [evidence.md](evidence.md): 37 of 37, 16 of 19, 55 of 56, 81.9 million, 638, 28 and 24 formal, 527 of 527, 207 of 207, 54, 68, 508 of 508. From the [wire-to-code demo](../demos/wire-to-code/README.md#random-programs): 3,358 of 3,364. From section 6 of the [write-up](writeup.md): slack, maximum clock and open warnings. Check that the answers still describe the project.
 2. **Tag the final commit.** The form asks for one commit, and for the GitHub Actions run of that same version. A tag whose name starts with `harden-` starts the `gds` workflow on exactly that commit. Any such name works.
 3. **Wait for the run**, about 4 hours. The jobs `gds`, `precheck` and `gl_test` must be green.
 4. **Make a filled copy** and paste from it. Do not commit it: a new commit would come after the tag.
@@ -112,12 +112,12 @@ All results are simulation.
 The form adds: For each, point us to a test or result at the submitted commit. Tell us what you tested, under what conditions and what's still untested.
 
 ```text
-1. New protocols, same hardware. I opened a sealed list of 37 after the freeze. All pass at RTL and gate level. Later, 16 of 19 signal formats and 55 of 56 command sets passed. sigrok judges. https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/blob/{TAG}/docs/prereg.md
-2. GDB goes from a wrong byte on a bus back to the line of C that wrote it. https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/blob/{TAG}/demos/wire-to-code/README.md
-3. GDB edits a live I2C bus whose ends I did not write: Linux drives it, QEMU's monitor answers. https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/blob/{TAG}/demos/breakpoints/README.md#nothing-of-ours-on-the-bus
+1. New protocols, same hardware. After the freeze I opened a sealed list of 37. All pass at RTL and gate level; sigrok judges. 16 of 19 signal formats and 55 of 56 command sets passed later. https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/blob/{TAG}/docs/prereg.md
+2. GDB goes from a wrong byte on a bus to the line of C that wrote it, through Zephyr's unmodified driver. In 100 random programs: right for 3,358 of 3,364 bytes. https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/blob/{TAG}/demos/wire-to-code/README.md
+3. GDB edits an I2C bus between Linux and QEMU's monitor. https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/blob/{TAG}/demos/breakpoints/README.md#nothing-of-ours-on-the-bus
 
-Conditions: simulation, ideal wires. In 2, program and EEPROM are mine. Untested: silicon, FPGA, electrical behavior.
-Runs and gaps: https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/blob/{TAG}/docs/evidence.md
+Conditions: simulation, ideal wires; in 2, programs and EEPROM are mine. Untested: silicon, FPGA.
+Gaps: https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/blob/{TAG}/docs/evidence.md
 ```
 
 ### How did you verify your design? (max 100 words)
@@ -138,7 +138,7 @@ Details: https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/blob/{TAG}/docs/
 The form adds: For example, formal verification, testbenches, hardware testing, etc.
 
 ```text
-AI agents wrote the RTL, tools and tests. I made the design decisions. No agent was trusted to check itself. One wrote the reference model without reading the RTL, and 54 disagreements became written rulings. Later sessions checked the finished firmware and found 61 faults in programs that had passed: 59 are fixed, 2 documented.
+AI agents wrote the RTL, tools and tests. I made the design decisions. No agent was trusted to check itself. One wrote the reference model without reading the RTL, and 54 disagreements became written rulings. Later sessions checked the finished firmware and found 68 faults in programs that had passed: 66 are fixed, 2 documented.
 
 No hardware testing: as a first-year student I could not pay for a lab bench. Software I did not write took its place. Linux, GDB, OpenOCD and sigrok judge the pins. Remaining risk: similar models can misread a sentence the same way.
 
@@ -256,7 +256,7 @@ Optional, one person per line: name, then email. **Owner:** decide, and type it 
 Optional.
 
 ```text
-Start in a browser, with the Hardcaml chip itself: https://vigneshnagarajan.me/Chameleon-ASIC/ (press "Stop it yourself" to freeze an I2C bus and change a byte, or write your own program)
+Start in a browser, with the Hardcaml chip itself: https://vigneshnagarajan.me/Chameleon-ASIC/ (find the line of C behind a byte, press "Stop it yourself" to freeze an I2C bus, or write your own program)
 Or in a minute, with Python 3 and nothing else: python3 scripts/quickstart.py
 
 The hardware was frozen on 2026-12-22 at tag rtl-freeze-2. To see that only firmware, tests, tools and documents came after it, this prints nothing: git diff rtl-freeze-2 {TAG} -- hw src

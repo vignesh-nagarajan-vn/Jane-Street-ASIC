@@ -1,6 +1,6 @@
 # Video Script
 
-Target length: about 3 minutes 17 seconds, in seven sections. About 540 spoken words, so about 160 a minute. Record each section as its own file (`1.wav` to `7.wav`), so one can be redone alone. Section 1 is the opening of the [README](../../README.md). Section 2 is the headline (D-55): flexibility comes right after the opening. Each section has the words to say and the shots to show over them.
+Target length: about 3 minutes 27 seconds, in seven sections. About 570 spoken words, so about 160 a minute. Record each section as its own file (`1.wav` to `7.wav`), so one can be redone alone. Section 1 is the opening of the [README](../../README.md). Section 2 is the headline (D-55): flexibility comes right after the opening. Each section has the words to say and the shots to show over them.
 
 Before recording, run `python scripts/evidence.py` and compare the numbers marked **(n)** with [docs/evidence.md](../../docs/evidence.md). They change as work lands. Rewrite any sentence that does not sound like you.
 
@@ -59,16 +59,17 @@ The counts come from `docs/prereg.md` section 6 and `docs/draw/README.md` sectio
 | Block diagram, highlight engines, then lanes | `chameleon-block.png` | 11 |
 | Slow zoom from the whole die to the SRAM edge | `die.png` | 9 |
 
-## 4. It pauses other devices (1:30 to 1:58)
+## 4. It pauses other devices (1:30 to 2:08)
 
-> Now a bus where I wrote neither end. Linux asks a monitor for its name. I stop at each letter, and change it. And Linux says: the monitor is called, GDB was here. That is Linux's own driver, a monitor that is part of QEMU, and a standard copy of GDB. It works on a serial line too. A laptop types: delete everything. I change three letters, and the server lists the files instead.
+> Now a bus where I wrote neither end. Linux asks a monitor for its name. I stop at each letter, and change it. And Linux says: the monitor is called, GDB was here. That is Linux's own driver, a monitor that is part of QEMU, and a standard copy of GDB. It works on a serial line too. A laptop types: delete everything. I change three letters, and the server lists the files instead. And the line of code? I let a script write a hundred random C programs. GDB found the right line for all but six of more than three thousand bytes **(n)**.
 
 | Shot | Asset | Seconds |
 |---|---|---|
 | Linux on the left, GDB on the right. The bus stops at about 7 s, the last letter changes at 17 s, `GDB was here` comes at 18 s. The long waits are cut, and the picture says so | `monitor.webm` | 19 |
 | The page: `rm -rf /data` stops, three letters change, `ls -rl /data` goes on | `line.webm` | 9 |
+| 100 random programs, 3,358 of 3,364 bytes ([results](../wire-to-code/lines/results.txt)) | `lines.png` | 10 |
 
-## 5. No lab, so I built one (1:58 to 2:24)
+## 5. No lab, so I built one (2:08 to 2:34)
 
 > I am a first-year student, and I could not pay for a lab bench. So everything here is simulation, and I built the bench from software that I did not write. It has never heard of my chip. Linux finds a USB keyboard, and reads what it types. It is the chip. Linux pings it over Ethernet, and the chip answers by itself, five hundred and eight times out of five hundred and eight **(n)**.
 
@@ -77,16 +78,16 @@ The counts come from `docs/prereg.md` section 6 and `docs/draw/README.md` sectio
 | Linux log, stop on `RESULT typed 'chameleon typed this'` | `h1.webm` | 13 |
 | Linux pings the chip, stop on `500 received, 0% packet loss` | `h4.webm` | 13 |
 
-## 6. Agents that check each other (2:24 to 2:59)
+## 6. Agents that check each other (2:34 to 3:09)
 
-> AI agents wrote the code. So who checks the AI? I split them. One agent wrote the hardware. A second wrote a model of the same chip, and was never allowed to read the hardware. The two agree on eighty-two million random clocks **(n)**. Then I broke the hardware around the engines on purpose, in five hundred and twenty-seven places, one at a time. A proof caught every one **(n)**. And other agents went over the finished programs. They found sixty-one mistakes **(n)**, one of them in a program that Linux had been happy with. All of it is on record.
+> AI agents wrote the code. So who checks the AI? I split them. One agent wrote the hardware. A second wrote a model of the same chip, and was never allowed to read the hardware. The two agree on eighty-two million random clocks **(n)**. Then I broke the hardware around the engines on purpose, in five hundred and twenty-seven places, one at a time. A proof caught every one **(n)**. And other agents went over the finished programs. They found sixty-eight mistakes **(n)**, one of them in a program that Linux had been happy with. All of it is on record.
 
 | Shot | Asset | Seconds |
 |---|---|---|
 | Verification flow | `verification.png` | 19 |
 | Scroll through the V rows in `docs/ai-log.md`, stop on V-42 (bug B-02) | `page-ailog.webm` | 16 |
 
-## 7. Try it (2:59 to 3:17)
+## 7. Try it (3:09 to 3:27)
 
 > If you have a minute, open the page, and pause a bus in your browser. It is the actual hardware description, compiled to JavaScript. If you have ten, open the evidence page. It lists every claim I made here, and what each check does not prove. Thanks for watching.
 

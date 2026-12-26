@@ -948,6 +948,13 @@ What Claude Code cannot do: test real silicon or physical boards, make the judgm
 
 ## 16. Status
 
+**Code we did not write, 2026-12-26.** No change to `hw/` or `src/`. A second session answered the doubt "you wrote the program it debugs", and this one reviewed and merged its branch.
+
+- **Zephyr:** `demos/wire-to-code` also runs on Zephyr's I2C driver, unchanged. The website opens with that run, and a visitor can choose any byte.
+- **Random programs:** 100 C programs from a seed, 3,358 of 3,364 bytes traced to the right line. The six misses are calls that the compiler had turned into jumps.
+- **Second tests** for 18 of the 19 drawn signal formats ([second-tests.md](draw/second-tests.md)): seven faults in programs, all fixed. The changed programs are scored again. The count of firmware faults is now 68, 66 of them fixed.
+- **Trial of the `gds` workflow** on `4caedde`: layout, precheck and gate-level tests green with LibreLane 3.1.0 ([run 51891048090](https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/actions/runs/51891048090)).
+
 **A headline about flexibility, 2026-12-25, late (D-55).** No change to `hw/` or `src/`. README, form, write-up, video script (3:17) and the GitHub description lead with the 37 protocols after the freeze. The first picture shows the wrong byte and the line of C that wrote it. A second session works on `cloud/show` (an I2C driver from outside, the website's opening, a random test of the call stacks). A trial of the `gds` workflow runs on `4caedde` ([run 51891048090](https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/actions/runs/51891048090)).
 
 **The public draw, 2026-12-25 (D-54).** No change to `hw/` or `src/`. 75 more protocols, built and scored by a session in the cloud and reviewed before the merge: the beacon value read again from drand, the order derived again, the scores read again from GitHub, and no program older than the draw.

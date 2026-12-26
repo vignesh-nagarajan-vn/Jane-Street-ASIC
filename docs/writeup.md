@@ -23,7 +23,7 @@ On the chip, this debugger is two programs with 233 words together. Nothing in t
 I am a first-year college student, and I could not pay for a lab bench. A simulation with only my own tests would prove little, because my tests can be wrong in the same way as my chip. So I made two rules, and they shaped the project.
 
 1. **The bench is software I did not write.** Linux, GDB, OpenOCD, QEMU, sigrok, scapy and zlib sit at the other end of the wires.
-2. **Whoever builds a part does not get to approve it.** AI agents wrote the code. One wrote the RTL. Another, which never read it, wrote the model that the RTL is compared with on every clock. Later sessions went over firmware that had already passed and found 61 faults in it. 59 are fixed, and 2 are documented limits.
+2. **Whoever builds a part does not get to approve it.** AI agents wrote the code. One wrote the RTL. Another, which never read it, wrote the model that the RTL is compared with on every clock. Later sessions went over firmware that had already passed and found 68 faults in it. 66 are fixed, and 2 are documented limits.
 
 [The digital bench](bench.md) and section 9 say what this cannot show. To try the chip in a minute, with nothing but Python: `python3 scripts/quickstart.py`.
 
@@ -72,7 +72,7 @@ So there was a second round, on hardware that had been frozen for three days: ev
 
 I never add the groups, because the second is easier: most of it is new host data for a program that existed. Eight of the 16 are simple too, such as a pulse.
 
-Again a green run was not enough. New random data and a partner with a clock 1 % off showed faults in three programs, and data sheets showed faults in five more. The program for the AD5626, a converter, sent one clock too many, so a real part would have taken every value shifted by one bit. The sigrok decoder and my own model had both accepted it. All eight are fixed. The [results page](draw/README.md) lists each fault and what is still open.
+Again a green run was not enough. New random data and a partner with a clock 1 % off showed faults in three programs, and data sheets showed faults in five more. The program for the AD5626, a converter, sent one clock too many, so a real part would have taken every value shifted by one bit. The sigrok decoder and my own model had both accepted it. All eight are fixed. Then 18 of the signal formats got a second test, written before its author opened the program, and from the document where there is a public one. It found seven more faults, now fixed too ([second tests](draw/second-tests.md)). The [results page](draw/README.md) lists what is still open.
 
 ### The others
 
@@ -144,6 +144,24 @@ A chip with four engines can do two things at once. In the run that opens this p
 The first `backtrace` is live: the program is about to read the 21. The second is from the past. The chip had stopped at every byte the program wrote, just long enough to copy its registers and its stack over JTAG. The log has room for two entries, and this is the third.
 
 As a control I let the chip release the byte before the halt. The call stack then names a later transfer. The processor core, GDB and OpenOCD are not mine. The program with the bug and the devices are ([demos/wire-to-code](../demos/wire-to-code/README.md)). It works because this program waits for the clock line. With an I2C block and DMA the processor would be elsewhere.
+
+### Only because I wrote the program?
+
+A program made for a demo can be made to wait in the right place. So I asked the same question twice more.
+
+**On a driver I did not write.** [Zephyr](https://github.com/zephyrproject-rtos/zephyr) is an operating system for small devices. Its I2C driver runs here unchanged, fetched at a fixed commit. A thermostat saves four bytes near the end of an EEPROM page. The memory wraps to the start of the page, and the last byte lands on the alarm limit. Every byte on the bus is right, and no error is reported. GDB goes back to the call that wrote it, through ten levels of Zephyr's functions and mine. [The website](https://vigneshnagarajan.me/Chameleon-ASIC/) opens with this run, and you can choose any byte.
+
+The program on top, the memory and a small layer in place of Zephyr's kernel are mine. The driver gives up on a held clock after 0.1 s by default, and the demo allows 2 s ([details](../demos/wire-to-code/README.md#on-a-driver-we-did-not-write)).
+
+**On programs nobody chose.** A script writes random C programs with loops, recursion, tables and pointers. The C compiler of my computer notes on which line each bus call stands, and that is the truth to compare with. The chip and GDB have no part in it.
+
+| 100 random programs | Traced to the right line |
+|---|---|
+| Not optimized, or optimized for debugging (50) | 1,688 of 1,688 bytes |
+| Optimized for size or speed (50) | 1,670 of 1,676 bytes |
+| All | **3,358 of 3,364 bytes** |
+
+The six misses have one cause. The bus call is the last thing its function does, so the compiler jumps instead of calling, and the function is gone when the byte is on the wire. GDB then names the line one level up. Built to keep every call, those programs give no miss ([method and every seed](../demos/wire-to-code/README.md#random-programs)).
 
 ### On a serial line and in a USB cable
 
@@ -234,6 +252,7 @@ The [serial](../formal/serial/README.md) and [USB](../formal/usb/README.md) prog
 | RTL against the model, every output on every clock | 81.9 million clocks in 128 runs (64 seeds, two levels), no mismatch; new seeds every night |
 | Formal | 28 proofs for all time, 24 bounded checks, 17 covers |
 | Planted faults outside the engine core | 527 of 527 caught by the proof |
+| Bytes on the bus traced to the line of C, in 100 random programs | 3,358 of 3,364 |
 | Chip tests through the pins | 638, reaching every line of the RTL. Second readers wrote about half of them |
 | Routed netlist | Proved equal to the RTL; 207 of 207 chip tests, and 104 of 104 with slow-corner delays, without the longest tests |
 
@@ -291,7 +310,7 @@ Each subsystem has a plain-language [explainer](explainers/).
 
 - **No hardware.** I had no money for a bench, so nothing here has run on an FPGA or on silicon, or met a real device. A [self-test for the demo board](../bringup/README.md) is ready for the day the chip arrives.
 - **Functional, not compliant.** USB and Ethernet have had no electrical testing. 10BASE-T receive takes less jitter than the standard asks for.
-- **More faults are likely.** Second tests, second judges and data sheets found 61 in the firmware; 59 are fixed and 2 are kept as documented limits. Some of the last ones made USB fail when the two lines of the cable changed 15 to 30 ns apart. A real cable does that, and my simulations did not until a second reader asked.
+- **More faults are likely.** Second tests, second judges and data sheets found 68 in the firmware; 66 are fixed and 2 are kept as documented limits. Some of the last ones made USB fail when the two lines of the cable changed 15 to 30 ns apart. A real cable does that, and my simulations did not until a second reader asked.
 - **The same kind of model on both sides.** The agents are kept apart, but they can misread a sentence in the same way. That is why the outside judges matter.
 - **Bounded checks.** 24 formal tasks say nothing past their depth. The breakpoint proofs assume clean wires, and the USB one follows reports only. It leaves out damaged packets, bus resets and whole control transfers with data.
 
@@ -300,7 +319,7 @@ Each subsystem has a plain-language [explainer](explainers/).
 ## 10. Try It
 
 - **In a minute:** `python3 scripts/quickstart.py` runs two protocol programs on the golden model, and zlib judges the Ethernet frame.
-- **In a browser:** the [playground](https://vigneshnagarajan.me/Chameleon-ASIC/) runs the Hardcaml chip itself, compiled to JavaScript by a small backend that is tested against Hardcaml's simulator on random circuits. Press **Stop it yourself** there to freeze an I2C bus and change the byte.
+- **In a browser:** [the website](https://vigneshnagarajan.me/Chameleon-ASIC/) opens with the recorded run on Zephyr's driver. Below it, the [playground](https://vigneshnagarajan.me/Chameleon-ASIC/) runs the Hardcaml chip itself, compiled to JavaScript by a small backend that is tested against Hardcaml's simulator on random circuits. Press **Stop it yourself** there to freeze an I2C bus and change the byte.
 - **Your own protocol, in the same page:** [the editor](https://vigneshnagarajan.me/Chameleon-ASIC/#try) assembles a program, loads it through the chip's host pins and shows what the pins do. Each of [the 37 sealed programs](https://vigneshnagarajan.me/Chameleon-ASIC/#exam) runs there too, on input pins recorded from its test. The page compares all 24 output pins with the recording on every clock.
 - **The breakpoint demos:** `bash demos/breakpoints/run.sh`, `bash demos/serial-break/run.sh` and `bash demos/usb-break/run.sh`, on Linux with QEMU and GDB.
 - **In full:** `scripts/check.sh` runs every check. [adding-a-protocol.md](adding-a-protocol.md) walks through a new protocol.

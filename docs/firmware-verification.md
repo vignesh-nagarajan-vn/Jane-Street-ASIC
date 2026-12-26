@@ -340,6 +340,12 @@ FV-60 was in both test files too. Both partners ended their own packets with hal
 
 The frames that the `ax25` tests sent had both C bits 0, which marks a version before 2.0 (AX.25 2.2, 6.1.2). The host builds the addresses, so the program was not affected. The frames are now commands of version 2, and multimon-ng prints them as such. Two tests now measure limits that no README gave: how long I2S data must hold after the clock (`chip_i2s_target_leading_edge`), and how late the J1850 transceiver may be (`chip_j1850_transceiver_delay`).
 
+## Second Tests of the Drawn Signal Formats
+
+On 2026-12-26 a session wrote second tests for 18 of the 19 signal formats of the public draw, from their documents and before it opened the programs. FV-62 to FV-74 are in [draw/second-tests.md](draw/second-tests.md). Seven of them are faults in a program: FV-62, FV-64, FV-65, FV-67, FV-68, FV-72 and FV-74, all fixed. In FV-66, FV-69, FV-70, FV-71 and FV-73 the program was right and its text was not. FV-63 was a mistake of the test.
+
+**The count.** With FV-01 to FV-61 that makes 68 faults. 66 are fixed, and FV-03 and FV-11 stay as documented limits. The five wrong texts of the second tests are not in that number.
+
 ## What This Does Not Show
 
 - Both sessions are the same kind of model. They can still read a standard the same wrong way. FV-05 nearly was such a case.

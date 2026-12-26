@@ -19,7 +19,7 @@ Chameleon sits on that wire and on the debug port of the processor. It pauses th
   <img src="docs/images/wire-to-code.svg" width="800" alt="Three steps. On the wire, the memory chip answers 21 where 80 should be, and the chip holds the clock. Now, update_alarm at thermostat.c line 37 reads it. Before, log_reading at line 30 wrote it, as the third entry in a log for two.">
 </p>
 
-**[Pause a bus in your browser](https://vigneshnagarajan.me/Chameleon-ASIC/#stop)** · **[Write a protocol for the chip](https://vigneshnagarajan.me/Chameleon-ASIC/#try)** · **[Read the write-up](docs/writeup.md)** · **[Check the claims](docs/evidence.md)**
+**[Find the line in your browser](https://vigneshnagarajan.me/Chameleon-ASIC/)** · **[Pause a bus](https://vigneshnagarajan.me/Chameleon-ASIC/#stop)** · **[Write a protocol for the chip](https://vigneshnagarajan.me/Chameleon-ASIC/#try)** · **[Read the write-up](docs/writeup.md)** · **[Check the claims](docs/evidence.md)**
 
 ## In Six Numbers
 
@@ -28,7 +28,7 @@ Chameleon sits on that wire and on the debug port of the processor. It pauses th
 | **37 of 37** | protocols from a sealed list pass. I opened the list after the hardware was frozen ([rules and results](docs/prereg.md)) |
 | **0** | lines of hardware changed since that freeze: `git diff rtl-freeze-2 -- hw src` prints nothing |
 | **233** | instruction words on the chip make the debugger above. Nothing in the hardware was made for it ([how it works](demos/wire-to-code/README.md)) |
-| **508 of 508** | pings from Linux answered over 10BASE-T Ethernet ([demo](demos/ping/README.md)) |
+| **3,358 of 3,364** | bytes on the bus, in 100 random C programs, traced to the right line of code ([how](demos/wire-to-code/README.md#random-programs)) |
 | **81.9 million** | random clocks on which the engine core matches a model by an agent that never read the RTL |
 | **527 of 527** | faults planted around the engines are caught by a proof ([method](docs/mutation-chip.md)) |
 
@@ -44,7 +44,10 @@ Linux asks a monitor for its name. GDB pauses the answer and changes it, and Lin
 
 <p align="center"><i>A recorded run. GDB is a standard copy without a plugin.</i></p>
 
-In the thermostat run, the program and the memory chip are mine. The processor core and GDB are not.
+In the thermostat run, the program and the memory chip are mine. The processor core and GDB are not. So I asked the same question twice more:
+
+- **On a driver I did not write.** The bus driver of [Zephyr](https://github.com/zephyrproject-rtos/zephyr), an operating system for small devices, runs unchanged. GDB still finds the line behind the wrong byte ([the run](demos/wire-to-code/README.md#on-a-driver-we-did-not-write)).
+- **On programs nobody chose.** A script writes 100 random C programs, and the compiler notes the true line of each bus call. GDB names the same line for 3,358 of 3,364 bytes. The six misses are in optimized code, where the line is gone by the time the byte is on the wire.
 
 ## The Project
 
@@ -67,7 +70,7 @@ Each demo is one command. The [packages](#run-it) are below, and [CI](https://gi
 
 | Demo | What happens |
 |---|---|
-| [Find the line of code](demos/wire-to-code/README.md) | The run at the top of this page |
+| [Find the line of code](demos/wire-to-code/README.md) | The run at the top of this page, and the one on Zephyr's driver |
 | [Stop a command](demos/serial-break/README.md) | One Linux machine types `rm -rf /data` to another. GDB changes three letters on the way, and the other runs `ls -rl /data` |
 | [Ping the chip](demos/ping/README.md) | Linux pings the chip over 10BASE-T, and it answers 508 of 508 |
 
@@ -126,7 +129,7 @@ A protocol is a program and a few register values. To transmit CAN takes a CRC p
 
 ## Verification
 
-AI agents wrote the code, so other agents checked it. One wrote the reference model without reading the RTL. Others went over firmware that had already passed and found 61 faults that the first tests had missed. 59 are fixed and 2 are documented limits ([what they found](docs/firmware-verification.md)).
+AI agents wrote the code, so other agents checked it. One wrote the reference model without reading the RTL. Others went over firmware that had already passed and found 68 faults that the first tests had missed. 66 are fixed and 2 are documented limits ([what they found](docs/firmware-verification.md)).
 
 | Check | Result |
 |---|---|
