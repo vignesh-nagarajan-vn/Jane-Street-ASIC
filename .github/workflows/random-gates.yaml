@@ -1,0 +1,89 @@
+name: random protocols, gate level
+
+# Ten of the 1,000 random protocols (docs/random-protocols) on the netlist of the
+# frozen commit. In each hundred: the first that passed at RTL within 300,000
+# clocks. A slower line would take days at this level.
+on:
+  workflow_dispatch:
+  push:
+    branches: [random-protocols]
+    paths:
+      - test/test_random_protocols_chip.py
+      - .github/workflows/random-gates.yaml
+
+permissions:
+  contents: read
+  actions: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  layout:
+    runs-on: ubuntu-24.04
+    outputs:
+      numbers: ${{ steps.pick.outputs.numbers }}
+      key: ${{ steps.pick.outputs.key }}
+      pdk: ${{ steps.netlist.outputs.pdk }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Get the netlist of the frozen commit
+        id: netlist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pdk=$(bash scripts/frozen_netlist.sh)
+          echo "pdk=$pdk" >> "$GITHUB_OUTPUT"
+          cat out/source.txt >> "$GITHUB_STEP_SUMMARY"
+      - id: pick
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'EOP'
+          import json
+          rows = json.load(open('docs/random-protocols/results.json'))['rows']
+          fits = [r['index'] for r in rows if r['result'] == 'pass' and r['clocks'] < 300_000]
+          print('numbers=' + json.dumps([next(n for n in fits if n > k) for k in range(0, 1000, 100)]))
+          print('key=' + json.load(open('docs/random-protocols/beacon.json'))['randomness'])
+          EOP
+      - uses: actions/upload-artifact@v7
+        with:
+          name: netlist
+          path: out/
+
+  gates:
+    needs: layout
+    name: Protocol ${{ matrix.number }} on the netlist
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        number: ${{ fromJSON(needs.layout.outputs.numbers) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v7
+        with:
+          name: netlist
+          path: netlist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The build Tiny Tapeout's gl_test uses (see gates.yaml).
+          gh release download v13.0 -R TinyTapeout/iverilog -p iverilog_13.0-1_amd64.deb
+          sudo apt-get update -q && sudo apt-get install -y -q ./iverilog_13.0-1_amd64.deb
+          pip install -q -r test/requirements.txt ciel
+          ciel enable --pdk-root "$HOME/pdk" --pdk-family ihp-sg13cmos5l ${{ needs.layout.outputs.pdk }}
+          cp netlist/gate_level_netlist.v test/
+      - env:
+          RANDOM_KEY: ${{ needs.layout.outputs.key }}
+          RANDOM_INDEX: ${{ matrix.number }}
+          PYTHONPATH: ${{ github.workspace }}/tools
+        run: |
+          cd test
+          make -s GATES=yes FST=-none PDK_ROOT="$HOME/pdk" COCOTB_TEST_MODULES=test_random_protocols_chip 2>&1 | tail -60
+          python -m cocotb_tools.check_results results.xml
