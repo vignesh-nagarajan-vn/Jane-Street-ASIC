@@ -216,6 +216,17 @@ def trial(chip, sheet, seed, build=None, values=values, look=None):
     return row
 
 
+def again(chip, sheet, seed, rounds):
+    """trial() with other values, clock errors and edges in every round."""
+    try:
+        build = compiler.build(sheet)
+    except compiler.DoesNotFit as e:
+        return dict(result='refused', why=str(e))
+    rows = [trial(chip, sheet, '%s/%d' % (seed, n), build) for n in range(rounds)]
+    bad = ['round %d: %s' % (n, r.get('sending') or r['receiving']) for n, r in enumerate(rows) if r['result'] != 'pass']
+    return dict(result='fail' if bad else 'pass', bad=bad, rounds=rounds, clocks=sum(r['clocks'] for r in rows))
+
+
 def control(chip, sheet, seed):
     """trial() with the program of a changed sheet: 'pass' means that it was caught."""
     other, what = changed(sheet, random.Random(seed + '/control'))
@@ -252,6 +263,7 @@ def main():
     a.add_argument('first', type=int, nargs='?')
     a.add_argument('last', type=int, nargs='?')
     a.add_argument('--control', action='store_true')
+    a.add_argument('--again', type=int, default=0, help='this many rounds with other values and timing')
     a.add_argument('--jobs', type=int, default=os.cpu_count())
     a.add_argument('--out')
     a.add_argument('--above', type=int, default=0, help='only chip rates above this, for a quick look')
@@ -268,7 +280,10 @@ def main():
         s, tries = draw.draw(o.key, index)
         row = dict(index=index, code=s['code']['name'], chip_rate=s['chip_rate'])
         try:
-            t = (control if o.control else trial)(local.chip, s, '%s/%d/values' % (o.key, index))
+            if o.again:
+                t = again(local.chip, s, '%s/%d/again' % (o.key, index), o.again)
+            else:
+                t = (control if o.control else trial)(local.chip, s, '%s/%d/values' % (o.key, index))
         except Exception as e:                      # a crash is a failure, not a gap
             t = dict(result='fail', crash='%s: %s' % (type(e).__name__, e))
         t['words_used'] = t.pop('code', None)

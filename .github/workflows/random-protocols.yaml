@@ -74,6 +74,33 @@ jobs:
           name: part-${{ matrix.first }}
           path: tools/out/
 
+  again:
+    needs: number
+    name: Ten more rounds from ${{ matrix.first }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        first: [1, 101, 201, 301, 401, 501, 601, 701, 801, 901]
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends verilator g++ make
+      - name: Other values, clock errors and edges for 100 protocols
+        working-directory: tools
+        env:
+          KEY: ${{ needs.number.outputs.key }}
+          FIRST: ${{ matrix.first }}
+        run: |
+          mkdir out
+          python3 -m chameleon.protogen.bench "$KEY" "$FIRST" $((FIRST + 99)) --again 10 --out "out/again-$FIRST.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "${PIPESTATUS[0]}" = 0
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: again-${{ matrix.first }}
+          path: tools/out/
+
   known:
     name: Ten real protocols, read by sigrok
     runs-on: ubuntu-24.04
