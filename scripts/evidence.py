@@ -380,12 +380,25 @@ def rows(ci):
             'GDB goes from a wrong byte on the bus to the line of C that wrote it',
             f'One chip holds the I2C bus of a RISC-V microcontroller and halts its core over JTAG. The call '
             f'stack shows who reads the byte ({reads}) and, after `reverse-continue`, who wrote it '
-            f'({writes}). When the chip does not hold the bus, the call stack is wrong. '
+            f'({writes}). A second program does it through the unchanged I2C driver of Zephyr. '
+            f'When the chip does not hold the bus, the call stack is wrong. '
             f'{ok} of {ok + bad} checks pass, sigrok on both sides of the chip',
             seen + '[demos/wire-to-code](../demos/wire-to-code/README.md)',
             'RTL in simulation. The core, GDB and OpenOCD are not from this project; the program with the '
             'bug, the sensor and the EEPROM are. It needs a program that waits for the clock line, so '
             'not one that leaves the bus to an I2C block or to DMA'))
+    results = 'demos/wire-to-code/lines/results.txt'
+    text = read(results)
+    right, total, programs = re.search(
+        r'^(\d+) of (\d+) bytes traced to the right line, in (\d+) programs', text, re.M).groups()
+    judges.append((
+        'It finds the right line in programs that nobody chose',
+        f'{int(right):,} of {int(total):,} bytes traced to the right line, in {programs} random C programs '
+        "on Zephyr's I2C driver. The C compiler of the computer says which line is right",
+        f'[every seed](../{results}), a run of 2.6 hours, not on GitHub. ' + (f"{link(demo)} runs four small programs, " if demo else '')
+        + '[method](../demos/wire-to-code/README.md#random-programs)',
+        f'The {int(total) - int(right)} misses are in optimized programs, where the compiler had removed the '
+        'function from the call stack. The generator, the sensor and the EEPROM are from this project'))
     if demo and 'serial_checks' in demo:
         ok, bad = demo['serial_checks']
         judges.append((

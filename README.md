@@ -29,7 +29,7 @@ Chameleon sits on that wire and on the debug port of the processor. It pauses th
 | **0** | lines of hardware changed since that freeze: `git diff rtl-freeze-2 -- hw src` prints nothing |
 | **233** | instruction words on the chip make the debugger above. Nothing in the hardware was made for it ([how it works](demos/wire-to-code/README.md)) |
 | **3,358 of 3,364** | bytes on the bus, in 100 random C programs, traced to the right line of code ([how](demos/wire-to-code/README.md#random-programs)) |
-| **81.9 million** | random clocks on which the engine core matches a model by an agent that never read the RTL |
+| **122.9 million** | random clocks on which the engine core matches a model by an agent that never read the RTL |
 | **527 of 527** | faults planted around the engines are caught by a proof ([method](docs/mutation-chip.md)) |
 
 **Everything here is simulation.** Nothing is fabricated yet, and nothing has run on an FPGA. [Claims and evidence](docs/evidence.md) has the run behind each number and what it does not show.
@@ -133,8 +133,8 @@ AI agents wrote the code, so other agents checked it. One wrote the reference mo
 
 | Check | Result |
 |---|---|
-| Engine core against the model | 81.9 million random clocks, every output compared, no mismatch |
-| Chip tests through the pins | 327 of 327 on every push, 638 in the last full check |
+| Engine core against the model | 122.9 million random clocks, every output compared, no mismatch |
+| Chip tests through the pins | 456 of 456 on every push, 817 of 817 in the last full check |
 | Formal | 28 unbounded proofs, 24 bounded checks, 17 covers |
 | Firmware [proofs](formal/proofs.md) | On clean wires, the I2C breakpoints hang no legal bus and stop the right byte, the serial ones pass on every byte once, and the USB ones lose no report. Four receivers have exact timing limits |
 | Planted faults, [around the engines](docs/mutation-chip.md) | A proof catches 527 of 527. The chip tests alone catch 522 |

@@ -249,11 +249,11 @@ The [serial](../formal/serial/README.md) and [USB](../formal/usb/README.md) prog
 
 | Check | Size |
 |---|---|
-| RTL against the model, every output on every clock | 81.9 million clocks in 128 runs (64 seeds, two levels), no mismatch; new seeds every night |
+| RTL against the model, every output on every clock | 122.9 million clocks in 192 runs (96 seeds, two levels), no mismatch; new seeds every night |
 | Formal | 28 proofs for all time, 24 bounded checks, 17 covers |
 | Planted faults outside the engine core | 527 of 527 caught by the proof |
 | Bytes on the bus traced to the line of C, in 100 random programs | 3,358 of 3,364 |
-| Chip tests through the pins | 638, reaching every line of the RTL. Second readers wrote about half of them |
+| Chip tests through the pins | 817 of 817, reaching every line of the RTL. Second readers wrote 374 of them |
 | Routed netlist | Proved equal to the RTL; 207 of 207 chip tests, and 104 of 104 with slow-corner delays, without the longest tests |
 
 [verification.md](verification.md) has the layers one by one, the faults each one found, and what is not independent.

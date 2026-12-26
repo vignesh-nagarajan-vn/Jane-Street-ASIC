@@ -80,7 +80,7 @@ The counts come from `docs/prereg.md` section 6 and `docs/draw/README.md` sectio
 
 ## 6. Agents that check each other (2:34 to 3:09)
 
-> AI agents wrote the code. So who checks the AI? I split them. One agent wrote the hardware. A second wrote a model of the same chip, and was never allowed to read the hardware. The two agree on eighty-two million random clocks **(n)**. Then I broke the hardware around the engines on purpose, in five hundred and twenty-seven places, one at a time. A proof caught every one **(n)**. And other agents went over the finished programs. They found sixty-eight mistakes **(n)**, one of them in a program that Linux had been happy with. All of it is on record.
+> AI agents wrote the code. So who checks the AI? I split them. One agent wrote the hardware. A second wrote a model of the same chip, and was never allowed to read the hardware. The two agree on a hundred and twenty-two million random clocks **(n)**. Then I broke the hardware around the engines on purpose, in five hundred and twenty-seven places, one at a time. A proof caught every one **(n)**. And other agents went over the finished programs. They found sixty-eight mistakes **(n)**, one of them in a program that Linux had been happy with. All of it is on record.
 
 | Shot | Asset | Seconds |
 |---|---|---|
