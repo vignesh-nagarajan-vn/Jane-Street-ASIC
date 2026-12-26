@@ -2,6 +2,10 @@
 
 <p align="center"><b>I froze the chip. Then it learned 37 protocols I did not pick, and how to set a breakpoint on a wire.</b></p>
 
+<h3 align="center"><a href="docs/writeup.md">Read the write-up</a></h3>
+
+<p align="center">The idea, the chip, how it was checked and where it ends, in one page of this repository.<br><a href="#for-judges">Everything the competition asks for</a> is one click from here.</p>
+
 <p align="center">
   <a href="https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/actions/workflows/test.yaml"><img src="https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/actions/workflows/test.yaml/badge.svg"></a>
   <a href="https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/actions/workflows/gds.yaml"><img src="https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/actions/workflows/gds.yaml/badge.svg"></a>
@@ -19,7 +23,7 @@ Chameleon sits on that wire and on the debug port of the processor. It pauses th
   <img src="docs/images/wire-to-code.svg" width="800" alt="Three steps. On the wire, the memory chip answers 21 where 80 should be, and the chip holds the clock. Now, update_alarm at thermostat.c line 37 reads it. Before, log_reading at line 30 wrote it, as the third entry in a log for two.">
 </p>
 
-**[Find the line in your browser](https://vigneshnagarajan.me/Chameleon-ASIC/)** · **[Pause a bus](https://vigneshnagarajan.me/Chameleon-ASIC/#stop)** · **[Write a protocol for the chip](https://vigneshnagarajan.me/Chameleon-ASIC/#try)** · **[Read the write-up](docs/writeup.md)** · **[Check the claims](docs/evidence.md)**
+**[Find the line in your browser](https://vigneshnagarajan.me/Chameleon-ASIC/)** · **[Pause a bus](https://vigneshnagarajan.me/Chameleon-ASIC/#stop)** · **[Write a protocol for the chip](https://vigneshnagarajan.me/Chameleon-ASIC/#try)** · **[Check the claims](docs/evidence.md)**
 
 ## In Six Numbers
 
@@ -33,6 +37,22 @@ Chameleon sits on that wire and on the debug port of the processor. It pauses th
 | **527 of 527** | faults planted around the engines are caught by a proof ([method](docs/mutation-chip.md)) |
 
 **Everything here is simulation.** Nothing is fabricated yet, and nothing has run on an FPGA. [Claims and evidence](docs/evidence.md) has the run behind each number and what it does not show.
+
+## For Judges
+
+| To read about | Open |
+|---|---|
+| **The whole project** | **[The write-up](docs/writeup.md)**. Its first page is a summary |
+| Each claim, the run behind it and what it does not show | [Claims and evidence](docs/evidence.md) |
+| Architecture and instruction set | [Architecture](docs/architecture.md), [instruction set](docs/isa.md), [host interface](docs/host-interface.md), [datasheet](docs/info.md) |
+| Toolchain and example programs | [Adding a protocol](docs/adding-a-protocol.md), [assembler and tools](tools/chameleon), [programs](programs) |
+| Verification | [How the chip is checked](docs/verification.md), [formal proofs](formal/proofs.md), [netlist checks](docs/netlist-checks.md) |
+| Timing at the pins | [What the 10BASE-T receiver tolerates, proved](formal/timing/README.md), [what a slow input pin costs](docs/pin-delay.md) |
+| Layout | [Section 6 of the write-up](docs/writeup.md#6-the-layout), [every open warning](docs/layout-margin.md) |
+| Use of AI | [Section 8 of the write-up](docs/writeup.md#8-how-it-was-built), [log of every session](docs/ai-log.md) |
+| Decisions and limits | [Plan and decision log](docs/PLAN.md), [limitations](docs/limitations.md) |
+| One subsystem at a time, in plain words | [Explainers](docs/explainers) |
+| The day a chip arrives | [Self-test for the demo board](bringup/README.md) |
 
 ## Judged by Software I Did Not Write
 
@@ -169,12 +189,5 @@ bash scripts/setup_wsl.sh   # one-time toolchain install, no sudo
 bash scripts/check.sh       # every check, RTL included
 bash scripts/harden.sh      # LibreLane flow to GDS
 ```
-
-## Read More
-
-- **Design:** [architecture](docs/architecture.md), [instruction set](docs/isa.md), [host interface](docs/host-interface.md), [datasheet](docs/info.md), and [one plain-language note per subsystem](docs/explainers)
-- **Verification:** [how the chip is checked](docs/verification.md), [netlist checks](docs/netlist-checks.md), [formal proofs](formal)
-- **Process:** [plan and decision log](docs/PLAN.md), [AI usage log](docs/ai-log.md)
-- **When a chip arrives:** [self-test for the demo board](bringup/README.md)
 
 *AI agents, mostly Claude Code, wrote the RTL, tools, tests and docs. The owner, [Vignesh Nagarajan](https://github.com/vignesh-nagarajan-vn), made the design decisions.*

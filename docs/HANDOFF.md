@@ -56,7 +56,7 @@ The breakpoint demo with the USB keyboard (`demos/usb-break`) can fail on a busy
 - A changed program of the sealed list: `PYTHONPATH=tools python3 playground/record.py ID`. The website replays that recording and is not built with an old one.
 - `python3 scripts/evidence.py --fetch`, then `--check`.
 - `python3 scripts/figures/history.py` for the timeline and the picture of the sealed list. Run it after `blind_score.py`.
-- Rebuild the post on the owner's site. It is made from `docs/writeup.md` by `scripts/build_blog.py` in the owner's site repository, which has its own rules.
+- The write-up that is judged is `docs/writeup.md`, at the submitted commit. The post on the owner's site is only a copy. Rebuild it after a change. It is made from `docs/writeup.md` by `scripts/build_blog.py` in the owner's site repository, which has its own rules.
 
 ### 4. The owner's part
 

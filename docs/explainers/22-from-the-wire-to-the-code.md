@@ -53,4 +53,5 @@ covers public pages only.
 four engines.
 
 Files: [demos/wire-to-code](../../demos/wire-to-code/README.md) (`debugger.py`,
-`judge.py`). Try it with `bash demos/wire-to-code/run.sh play`.
+`judge.py`). Try it with `bash demos/wire-to-code/run.sh play`. The same on code
+that is not ours: [explainer 23](23-code-we-did-not-write.md).
