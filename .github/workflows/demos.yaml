@@ -13,7 +13,8 @@ name: demos
 #       keyboard (demos/usb-break). And on a bus where neither side is a model
 #       of this project (demos/breakpoints, SCENE=monitor).
 #   And both halves at once: from a byte on the bus to the line of C that sent
-#       it, on a RISC-V microcontroller (demos/wire-to-code).
+#       it, on a RISC-V microcontroller, also when Zephyr's I2C driver makes the
+#       bus (demos/wire-to-code).
 # Each job runs the demo's own launcher, which fails unless the outside
 # program saw the exact result, and keeps the transcript.
 on:
@@ -33,6 +34,7 @@ on:
       - demos/serial-break/**
       - demos/usb-break/**
       - demos/wire-to-code/**
+      - playground/web/code.json
       - programs/i2c_break/**
       - programs/uart_break/**
       - programs/usb_break/**
@@ -276,10 +278,13 @@ jobs:
           "$HOME/venv/bin/pip" install -q $(grep -o '^pysigrok[^ ]*' test/requirements.txt)
       - name: Run the demo and its controls
         run: PYTHON="$HOME/venv/bin/python" bash demos/wire-to-code/run.sh | tee code.txt
+      - name: Compare the lines GDB names with the truth, on random C programs
+        run: |
+          "$HOME/venv/bin/python" demos/wire-to-code/lines/lines.py --short | tee lines.txt
       - name: Show the transcript
         if: always()
         run: |
-          { echo '```text'; grep -v '^build:' code.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '```text'; grep -v '^build:' code.txt; cat lines.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -288,3 +293,5 @@ jobs:
             code.txt
             demos/wire-to-code/build/*/*.log
             demos/wire-to-code/build/*/*.txt
+            lines.txt
+            demos/wire-to-code/build/lines/*/
