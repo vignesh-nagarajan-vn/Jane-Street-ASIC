@@ -121,3 +121,9 @@ Line code: biphase, 1 bit a symbol
   crc      21 bits, msb first, polynomial 0x1457CB, from field 1 on, init 0x27AE7, final XOR 0x6EBB5
   const     1 bits, lsb first = 0x0
 ```
+## 8. After the Run
+
+- **Order of events.** GitHub received the push of `379a16e` at 20:06:45 UTC on 2026-12-26. The first job of [the run](https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/actions/runs/52001653000) asked three relays for round 35171092 at 20:06:53, and none had it. All three had it at 20:24:11, with the same value. Its signature fits the public key of the beacon, by the check in [docs/draw/verify.py](../draw/verify.py).
+- **The control** ran on 200 protocols. Nine had no detail that could be changed or were refused, so 191 count.
+- **On the netlist.** Ten of the protocols pass on the routed netlist of the frozen chip, without delays, in another simulator (Icarus) and with the same judge: numbers 1, 106, 201, 301, 401, 501, 602, 705, 801 and 901 ([run 52004404242](https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/actions/runs/52004404242)). The rule was fixed before that run: in each hundred, the first that passed at RTL within 300,000 clocks. A slow line would take days at this level.
+- **In a browser.** The website has the draw, the compiler and the chip in JavaScript ([invent a protocol](https://vigneshnagarajan.me/Chameleon-ASIC/#invent)). [test_invent.py](../../playground/test_invent.py) compares 600 protocols with this compiler, word for word. A number from 1 to 1000 on that page brings back one of these protocols.
