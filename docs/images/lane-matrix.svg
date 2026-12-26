@@ -311,8 +311,8 @@
 <rect x="531" y="490" width="47" height="25" fill="#255aa1"/>
 <text x="554.5" y="507" text-anchor="middle" fill="white" font-size="12" font-weight="normal">tracks</text>
 <rect x="580" y="490" width="47" height="25" fill="#007666"/>
-<text x="603.5" y="501" text-anchor="middle" fill="white" font-size="10" font-weight="normal">6 bits</text>
-<text x="603.5" y="512" text-anchor="middle" fill="white" font-size="10" font-weight="normal">8 bits</text>
+<text x="603.5" y="501" text-anchor="middle" fill="white" font-size="10" font-weight="normal">4 bits 6</text>
+<text x="603.5" y="512" text-anchor="middle" fill="white" font-size="10" font-weight="normal">bits 8 bits</text>
 <rect x="629" y="490" width="47" height="25" fill="#eff3f7"/>
 <rect x="678" y="490" width="47" height="25" fill="#007666"/>
 <path d="M696.5 503 l4 4 l7 -8" stroke="white" stroke-width="2" fill="none"/>

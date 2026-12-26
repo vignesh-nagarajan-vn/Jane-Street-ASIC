@@ -116,6 +116,14 @@ def in_driver(frames):
     return [function for function, place in frames if place.startswith(DRIVER)]
 
 
+def reads_a_bit(frames):
+    """The driver reads a byte and waits for the clock. The wait has inlined lines
+    of kernel.h. If the halt lands on one, GDB shows i2c_set_scl with that file."""
+    names = [function for function, _ in frames]
+    return in_driver(frames)[-3:] == ['i2c_read_bit', 'i2c_read_byte', 'i2c_bitbang_transfer'] \
+        and names[:names.index('i2c_read_bit')][-1:] == ['i2c_set_scl']
+
+
 def page_writes(changes):
     """What sigrok's eeprom24xx decoder says about the EEPROM's side."""
     lines = [lines >> 2 & 3 for _, lines in changes]
@@ -139,7 +147,7 @@ def zephyr(gdb, controller, device, changes):
         'the program was inside update_alarm, %s' % Z_READ: ('update_alarm', Z_READ) in first
         and first[-1][0] == 'main',
         "through Zephyr's i2c_bitbang_transfer, i2c_read_byte, i2c_read_bit, i2c_set_scl":
-        in_driver(first) == ['i2c_set_scl', 'i2c_read_bit', 'i2c_read_byte', 'i2c_bitbang_transfer'],
+        reads_a_bit(first),
         'going back, it was inside save_reading, %s' % Z_SAVE: ('save_reading', Z_SAVE) in second
         and second[-1][0] == 'main',
         "through Zephyr's i2c_bitbang_transfer, i2c_write_byte":

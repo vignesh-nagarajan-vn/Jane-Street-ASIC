@@ -133,7 +133,7 @@ An empty row is a program that uses no lane: the engine does all the work.
 | [signature](../programs/signature/) | `sig_analyser` |  |  |  |  |  |  |  |  |  |  |  |  |
 | [signature](../programs/signature/) | `sig_stimulus` |  |  |  |  |  |  |  |  |  |  |  |  |
 | [sle44xx](../programs/sle44xx/) | `sle44xx_reader` |  |  |  |  |  |  |  |  |  |  |  |  |
-| [spdif](../programs/spdif/) | `spdif_rx` | 1 | RX | NRZ |  |  |  |  | tracks | 6 bits, 8 bits |  | yes | 20 bits |
+| [spdif](../programs/spdif/) | `spdif_rx` | 1 | RX | NRZ |  |  |  |  | tracks | 4 bits, 6 bits, 8 bits |  | yes | 20 bits |
 | [spi_controller](../programs/spi_controller/) | `spi_controller` |  |  |  |  |  |  |  |  |  |  |  |  |
 | [spi_controller](../programs/spi_controller/) | `spi_stream` |  |  |  |  |  |  |  |  |  |  |  |  |
 | [spi_target](../programs/spi_target/) | `spi_target` |  |  |  |  |  |  |  |  |  |  |  |  |
