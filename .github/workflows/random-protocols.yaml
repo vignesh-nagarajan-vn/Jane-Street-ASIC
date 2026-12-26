@@ -1,0 +1,113 @@
+name: random protocols
+
+# docs/random-protocols: 1,000 protocols from a public random number, compiled
+# for the frozen chip and run on its RTL. Started by the push that fixes the
+# rules, the first job shows that the number does not exist yet, waits for it
+# and hands it on. Later runs repeat the same 1,000 protocols.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, random-protocols]
+    paths:
+      - src/chameleon.v
+      - tools/chameleon/protogen/**
+      - docs/random-protocols/round.py
+      - .github/workflows/random-protocols.yaml
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  number:
+    name: Wait for the number
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      key: ${{ steps.wait.outputs.key }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: |
+          git log -1 --format='commit %H, committed %cI'
+          git diff --exit-code rtl-freeze-2 -- hw src && echo 'hw/ and src/ are the frozen ones'
+          sha256sum docs/random-protocols/*.* tools/chameleon/protogen/*.*
+      - id: wait
+        run: |
+          python3 -u docs/random-protocols/round.py --wait
+          echo "key=$(python3 -c 'import json; print(json.load(open("docs/random-protocols/beacon.json"))["randomness"])')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: beacon
+          path: docs/random-protocols/beacon.json
+
+  protocols:
+    needs: number
+    name: Protocols from ${{ matrix.first }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        first: [1, 101, 201, 301, 401, 501, 601, 701, 801, 901]
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends verilator g++ make
+      - name: 100 protocols, then the control on the first 20
+        working-directory: tools
+        env:
+          KEY: ${{ needs.number.outputs.key }}
+          FIRST: ${{ matrix.first }}
+        run: |
+          mkdir out
+          code=0
+          python3 -m chameleon.protogen.bench "$KEY" "$FIRST" $((FIRST + 99)) --out "out/part-$FIRST.json" || code=1
+          python3 -m chameleon.protogen.bench "$KEY" "$FIRST" $((FIRST + 19)) --control --out "out/control-$FIRST.json" || code=1
+          exit $code
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: part-${{ matrix.first }}
+          path: tools/out/
+
+  known:
+    name: Ten real protocols, read by sigrok
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends verilator g++ make
+          pip install -q -r test/requirements.txt
+      - working-directory: tools
+        run: python3 -m chameleon.protogen.known | tee -a "$GITHUB_STEP_SUMMARY"
+
+  results:
+    needs: [number, protocols]
+    if: ${{ !cancelled() && needs.number.result == 'success' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: beacon
+          path: docs/random-protocols
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: part-*
+          path: parts
+      - run: |
+          python3 docs/random-protocols/round.py --collect parts
+          python3 docs/random-protocols/round.py
+          sed -n '/^## 7/,$p' docs/random-protocols/README.md | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: results
+          path: docs/random-protocols/
