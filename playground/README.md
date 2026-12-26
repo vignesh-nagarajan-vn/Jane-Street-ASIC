@@ -113,6 +113,14 @@ the next word, which nobody wrote. The host does not sample it.
 The build stops if a recording does not load the program that is in `programs/`
 today. Run `record.py` for that protocol again.
 
+## Invent a protocol
+
+The visitor types any words. Their hash picks a protocol, by the rules of [random protocols](../docs/random-protocols/README.md). The page compiles its data sheet, loads both programs into the chip and connects the output to the input: engine 0 sends two frames, engine 1 hears them. The page says that it worked only if every chip on the wire is the one that the data sheet wants, and if the receiver reports the same values. A number from 1 to 1000 brings back one of the thousand protocols of the test.
+
+The programs come from [invent.mjs](invent.mjs) and the data sheets from [sheet.mjs](sheet.mjs). Both are ports of the Python in [tools/chameleon/protogen](../tools/chameleon/protogen/__init__.py). [test_invent.py](test_invent.py) compares them for 600 protocols: the same data sheets, the same chips and the same words of program. The chip in JavaScript then speaks 24 of them.
+
+A frame of a slow line would take minutes here. So a line slower than 400,000 chips a second plays at that speed, and the page says so.
+
 ## Write your own
 
 The visitor edits or writes a `.cham` program, presses **Run**, and the chip in

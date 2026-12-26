@@ -1,6 +1,10 @@
 """Random protocols (docs/random-protocols): the draw, the judge and the compiler,
 without the chip. The workflow `random protocols` runs them on the RTL."""
+import json
 import random
+import subprocess
+import sys
+from pathlib import Path
 
 import pytest
 
@@ -96,3 +100,17 @@ def test_sigrok_reads_the_known_ones():
     from chameleon.protogen import known
     for name in known.ALL:
         assert known.test_wire(name, random.Random(name)) is None, name
+
+
+def test_the_thousand_are_the_ones_of_the_beacon():
+    """The page of results is what the results say, and the website uses the same number."""
+    root = Path(__file__).resolve().parents[2]
+    folder = root / 'docs/random-protocols'
+    subprocess.run([sys.executable, str(folder / 'round.py'), '--check'], check=True)
+    key = json.loads((folder / 'beacon.json').read_text())['randomness']
+    assert f"THOUSAND = '{key}'" in (root / 'playground/web/invent.js').read_text()
+
+
+def test_example_for_readers():
+    path = Path(__file__).resolve().parents[2] / 'docs/random-protocols/example.json'
+    compiler.build(sheets.check(json.loads(path.read_text())))

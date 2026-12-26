@@ -5,6 +5,7 @@ const {chromium} = require('playwright');
 const assert = require('node:assert');
 const URL = process.argv[2] ?? 'http://127.0.0.1:8783/';
 const DESK = {viewport: {width: 1280, height: 900}}, PHONE = {viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true};
+const TOO_FAST = 'bullet train';                      // words whose protocol the compiler refuses
 const pass = text => console.log('PASS ' + text);
 
 async function page(browser, options, hash = '') {
@@ -316,6 +317,33 @@ async function others(browser, name, options) {
   pass(`${name}: the breakpoint, the serial line, the USB section and the four examples still work`);
 }
 
+// Invented protocols: the words in the box, one of the thousand, one that does not fit.
+async function invented(browser, name, options) {
+  const p = await page(browser, options);
+  await p.locator('#inventform').scrollIntoViewIfNeeded();
+  const state = () => p.textContent('#inventstate');
+  const done = () => p.waitForFunction(() => /twice|fit|wrong|failed|not start/.test(document.getElementById('inventstate').textContent), null, {timeout: 40_000});
+  await done();
+  const seen = {};
+  for (const words of [null, 'quiet comet', '7', TOO_FAST]) {
+    if (words) {
+      await p.evaluate(() => { document.getElementById('inventstate').textContent = '-'; });
+      await p.fill('#inventwords', words);
+      await p.click('#inventform button[type=submit]');
+      await done();
+    }
+    const fits = words !== TOO_FAST;
+    assert.equal(await state(), fits ? 'Sent and heard, twice' : 'Does not fit this chip', words);
+    const facts = await p.textContent('#inventresult');
+    assert.match(facts, fits ? /every chip as the data sheet wants it/ : /^Reasonspeed: /);
+    seen[await p.textContent('#inventsheet')] = true;
+    await p.fits();
+  }
+  assert.equal(Object.keys(seen).length, 4, 'other words, another protocol');
+  await p.close2();
+  pass(`${name}: three invented protocols, sent and heard, and one that is refused`);
+}
+
 (async () => {
   const browser = await chromium.launch(), only = process.argv[3];
   const all = {
@@ -325,6 +353,7 @@ async function others(browser, name, options) {
     mistakes: () => mistakes(browser), links: () => links(browser), keyboard: () => keyboard(browser),
     sealed: () => sealed(browser, 'desktop', DESK),
     sealedPhone: () => sealed(browser, 'phone, reduced motion', {...PHONE, reducedMotion: 'reduce'}, ['tlc5620', 'tdm_audio', 'i2s']),
+    invented: () => invented(browser, 'desktop', DESK), inventedPhone: () => invented(browser, 'phone', PHONE),
     others: () => others(browser, 'desktop', DESK),
     othersPhone: () => others(browser, 'phone, reduced motion', {...PHONE, reducedMotion: 'reduce'}),
   };

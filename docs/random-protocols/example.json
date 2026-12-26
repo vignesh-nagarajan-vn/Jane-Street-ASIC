@@ -1,0 +1,17 @@
+{
+  "chip_rate": 197277,
+  "idle": 1,
+  "gap": 89,
+  "head": "01010000010110000110000111",
+  "mark": 12,
+  "code": {"name": "manchester", "bits": 1, "table": [[["10", 0], ["01", 0]]]},
+  "stuff": null,
+  "wrap": null,
+  "whiten": null,
+  "fields": [
+    {"type": "user", "bits": 11, "order": "lsb"},
+    {"type": "user", "bits": 10, "order": "lsb"},
+    {"type": "payload", "bits": 15, "order": "msb", "max": 2, "fixed": true},
+    {"type": "crc", "bits": 30, "order": "lsb", "poly": 931282549, "init": 999803544, "xorout": 1073741823, "start": 2}
+  ]
+}

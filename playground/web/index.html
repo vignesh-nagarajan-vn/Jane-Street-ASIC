@@ -20,6 +20,7 @@
 <script type="module" src="hero.js"></script>
 <script type="module" src="serial.js"></script>
 <script type="module" src="exam.js"></script>
+<script type="module" src="invent.js"></script>
 <script type="module" src="app.js"></script>
 <script type="module" src="try.js"></script>
 </head>
@@ -108,6 +109,22 @@
     </div>
     <p>The rules struck out the other names. Three days after the freeze I tried those too, in an order set by a public random number. Of 19 new signal formats 16 pass, and of 56 command sets for real parts 55 do. <a href="https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/blob/main/docs/draw/README.md">The public draw</a></p>
     <p class="note">“Passed” means: a test through the pins of the RTL and of the routed netlist, both in simulation, with a sigrok decoder as the judge and a damaged signal that it must reject. A decoder can be more tolerant than a standard, and many slow protocols ran faster than their real rate. A name runs its program on the chip in this page, a simulation too, with the input pins recorded from its RTL test. <a href="https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/blob/main/docs/prereg.md">Rules, hash and results</a></p>
+  </section>
+  <section id="invent">
+    <h2 class="big">Invent a protocol</h2>
+    <p>Type any words. Their hash picks a line code, a frame, a checksum and a speed, so you most likely get a protocol that nobody has ever used. The page compiles its data sheet into two programs. One engine of the chip sends, another one listens.</p>
+    <div class="stage">
+      <div class="stagehead">
+        <form id="inventform" class="edit"><label for="inventwords">Words</label> <input id="inventwords" value="hello jane street" maxlength="40" spellcheck="false" autocomplete="off" autocapitalize="off" required> <button type="submit">Invent</button> <button id="inventany" type="button">Any other</button></form>
+        <span id="inventstate" class="state" role="status">Starting the chip</span>
+      </div>
+      <div class="wires"><svg id="inventwire" role="img" aria-label="One frame on the wire"></svg></div>
+      <div class="screens">
+        <div><h2>The data sheet</h2><dl id="inventsheet" class="facts"></dl></div>
+        <div><h2>The chip</h2><dl id="inventresult" class="facts"></dl></div>
+      </div>
+    </div>
+    <p class="note">The Hardcaml chip in this page, a simulation. Lines slower than 400,000 chips a second play at that speed. <a href="https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/blob/main/docs/random-protocols/README.md">Rules and results</a></p>
   </section>
   <section id="try">
     <h2 class="big">Now write your own</h2>
