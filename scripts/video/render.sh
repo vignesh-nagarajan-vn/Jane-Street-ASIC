@@ -5,7 +5,8 @@
 # No argument runs them all, one after the other. The demos run for real and
 # are recorded; the terminal clips show their speed-up in the corner.
 # Run h1, h2, h4 and code once before, so that the clip does not show the build.
-# pages films the pages on GitHub, so push first. assemble.py makes the video.
+# pages films the pages on GitHub, so push first. The video itself is a film made
+# by assemble.py; it needs die, h1, h4 and h5 from here (film_data.py reads them).
 # die needs GDS=<path to a .gds> and the KLayout Python module.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
@@ -48,9 +49,6 @@ scale=1100:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=32[p];[b][p]pal
     figures)
       for name in breakpoint serial usb chameleon-block lane engine judges verification sealed timeline trace-usb trace-can trace-i2c wire-to-code; do
         node scripts/video/still.cjs "docs/images/$name.svg" "$out/$name.png"
-      done
-      for name in problem pause draw lines; do     # drawn for the video only
-        node scripts/video/still.cjs "demos/video/cards/$name.svg" "$out/$name.png"
       done ;;
     *) echo "unknown part $1" >&2; return 1 ;;
   esac

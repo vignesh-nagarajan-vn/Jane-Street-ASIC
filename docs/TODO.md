@@ -104,8 +104,8 @@ Covers the playground, the figures page and the blog post. The playground was re
 - [x] A figure of the edited read on both sides of the chip (`docs/images/breakpoint.svg`).
 - [x] The opening: Linux next to GDB in real time (`h5.webm`), and the same read on both sides of the chip, animated (`wire.webm`).
 - [x] The video has the opening of the other pages (D-53, D-55): the thermostat first, then the 37 protocols. Seven sections, 3:17 (2026-12-25).
-- [ ] Owner: record the voice, after the work of `cloud/show` is merged. Seven files, one per section.
-- [x] Render every shot and make a rough cut (`scripts/video/assemble.py`, tested with a stand-in voice: 4:03).
+- [x] Replace the cut of slides and terminal clips with one animated film, drawn from recorded data (2026-12-26). Eight sections, 4:30 with a stand-in voice.
+- [ ] Owner: record the voice. Eight files, one per section. Then `python scripts/video/assemble.py`.
 - [ ] Cut to the owner's voice, check the captions, and upload.
 - [ ] Owner: watch it and approve. Then publish and link it.
 

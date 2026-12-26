@@ -90,8 +90,8 @@ Scripts:
 | `demos/breakpoints/wires.py` | The breakpoint demo on bad wires; writes `docs/bad-wires.md`, `--check` is the short run in CI |
 | `demos/wire-to-code/run.sh` | From a byte on the bus to the line of C: nine scenes, judged, five of them on Zephyr's I2C driver. `play` gives a GDB prompt |
 | `demos/wire-to-code/lines/lines.py` | The same on random C programs, against the line the compiler notes. `--short` is the run in CI |
-| `scripts/video/assemble.py` | Cuts the rendered shots to the owner's voice files, with captions |
-| `scripts/video/render.sh` | Records the demos, playground and figures for the video into `demos/video/out/` (script in `demos/video/SCRIPT.md`) |
+| `scripts/video/assemble.py` | Makes the video: renders the film (`demos/video/film/`), times each picture to the sentence it belongs to, adds the owner's voice and captions. `--guide` uses a computer voice, `--stills` gives single pictures |
+| `scripts/video/render.sh` | Records the demos, the playground and the layout into `demos/video/out/`, for the README and for the data of the film (`scripts/video/film_data.py`) |
 | `scripts/harden.sh` | Local LibreLane harden (Docker or udocker), then warnings and stats |
 | `scripts/area.sh` | Yosys area study of the engine block, one FIFO and the top; reports in `docs/area/` |
 | `scripts/lockstep.sh` | RTL engine block against the golden model, every clock. `LOCKSTEP_SEED`, `LOCKSTEP_PROGRAMS`, `LOCKSTEP_CLOCKS` for longer runs |

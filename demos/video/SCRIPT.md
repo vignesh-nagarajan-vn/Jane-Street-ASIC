@@ -1,100 +1,54 @@
 # Video Script
 
-Target length: about 3 minutes 27 seconds, in seven sections. About 570 spoken words, so about 160 a minute. Record each section as its own file (`1.wav` to `7.wav`), so one can be redone alone. Section 1 is the opening of the [README](../../README.md). Section 2 is the headline (D-55): flexibility comes right after the opening. Each section has the words to say and the shots to show over them.
+Length: about 4 and a half minutes, in eight sections, about 730 spoken words. The picture is one animated film. It is drawn from recorded data of this repository, and it follows your voice: each picture starts with the sentence it belongs to. So speak at your own pace. Record each section as its own file (`1.wav` to `8.wav`), so one can be redone alone.
 
-Before recording, run `python scripts/evidence.py` and compare the numbers marked **(n)** with [docs/evidence.md](../../docs/evidence.md). They change as work lands. Rewrite any sentence that does not sound like you.
+Before recording, run `python scripts/evidence.py` and compare the numbers marked **(n)** with [docs/evidence.md](../../docs/evidence.md). Rewrite any sentence that does not sound like you, but keep the number of sentences in a section: the pictures are tied to them.
 
-## Render the pictures
-
-```bash
-scripts/video/render.sh quickstart playground pages figures
-```
+## Make the film
 
 ```bash
-scripts/video/render.sh h1 h2 h4 h5 code
+python scripts/video/assemble.py
 ```
 
-```bash
-GDS=path/to/tt_um_vignesh_nagarajan_vn_chameleon.gds scripts/video/render.sh die
-```
+This reads the voice files from `demos/video/voice` and writes `demos/video/out/chameleon.mp4` and its captions (`chameleon.srt`). The voice files can be `.wav`, `.mp3`, `.m4a` or `.flac`. A section without one is silent, or read by the computer's own voice with `--guide`, for a rough cut. `--from 60 --to 75` renders only those seconds.
 
-Everything lands in `demos/video/out/`, which git ignores. The terminal clips are real runs, recorded with timestamps and replayed. The corner of the picture shows the speed-up. Needs Node with Playwright; H1 needs QEMU, H2 needs OpenOCD and GDB, H4 needs `ping` and `ip`, H5 needs QEMU and GDB (their READMEs list the packages).
+The pictures are in [film/film.js](film/film.js). The data they draw is in [film/data.json](film/data.json), collected by `scripts/video/film_data.py` from recordings of the chip's pins and from runs of the demos. A line at the bottom of each picture names the source, and says when something is a drawing and not a recording. Needs Node with Playwright, and ffmpeg or `pip install imageio-ffmpeg`.
 
-## Put it together
+The layout picture and four pictures of the website are made once: `GDS=path/to/chip.gds scripts/video/render.sh die` and `node scripts/video/site.cjs`. `scripts/video/render.sh` also records the demos, for the README and for the data.
 
-```bash
-python scripts/video/assemble.py --voice demos/video/voice
-```
+## 1. Which line wrote it?
 
-This cuts `demos/video/out/chameleon.mp4` and its captions (`chameleon.srt`). The voice files are `1.wav` to `7.wav` (`.mp3`, `.m4a` and `.flac` work too). Each section lasts as long as its voice, and its shots stretch with it. A section without a voice stays silent at its planned length, so a rough cut works at any time. The order and lengths of the shots are in [shots.json](shots.json).
+> An alarm should go off at eighty degrees. But the thermostat reads twenty-one from its memory chip. Which line of code wrote that? A logic analyzer sees the byte, but not the code. A debugger sees the code, but not the wire. My chip sits on both. It stops the bus with the wrong byte on it, and halts the processor. The debugger shows who is reading that byte. Then it goes back, to the line that wrote it. And this debugger is only a program. It was written after I froze the chip.
 
-## 1. Which line wrote it? (0:00 to 0:32)
+## 2. What it is
 
-> An alarm should go off at eighty degrees. But the thermostat reads twenty-one from its memory chip. Which line of code wrote that? So I set a breakpoint. Not in the program. On the wire. My chip pauses the bus with the wrong byte on it, and halts the processor. The debugger shows me who is reading that byte. Then it goes back, to the line that wrote it. And here is the thing: this debugger is only a program. It was written after I froze the chip.
+> This is Chameleon, my entry for the protocol emulator competition. You load a small program, and its pins speak that protocol. UART, I2C, USB, CAN, Ethernet. None of these is in the hardware.
 
-| Shot | Asset | Seconds |
-|---|---|---|
-| The problem: a thermostat, a memory chip and the wrong limit between them | `problem.png` | 9 |
-| Chameleon on the wire and on the debug port | `pause.png` | 6 |
-| GDB: the live call stack, `reverse-continue`, then `log_reading` at `thermostat.c:30`. The long waits are cut, and the picture says so | `code.webm` | 9 |
-| The held wire and both call stacks, side by side | `wire-to-code.png` | 8 |
+## 3. No lab, so I built one
 
-## 2. It learned that later (0:32 to 1:10)
+> I am a first-year student, and I could not pay for a lab. No FPGA, no logic analyzer, no box of parts. So everything you see here is simulation. But if the chip and its tests come from the same place, both can be wrong in the same way. So I built my lab from software that has never heard of my chip. Linux finds a USB keyboard, and reads what it types. That keyboard is the chip. Linux pings it over Ethernet, and the chip answers by itself. Five hundred and eight pings, five hundred and eight answers **(n)**.
 
-> Chameleon is a protocol emulator. You load a small program, and its pins speak that protocol. So can it learn one that nobody planned for? I did not want to pick easy ones. From a catalogue of a hundred and thirty, fixed rules left thirty-seven. I published only the fingerprint of that list. I froze the hardware. Then the list was opened, and the programs were written. All thirty-seven pass **(n)**. After that I tried the rest of the catalogue, in an order set by a public random number. Of nineteen new signal formats, sixteen pass **(n)**. Of fifty-six command sets for real parts, fifty-five **(n)**.
+## 4. It learned that later
 
-The counts come from `docs/prereg.md` section 6 and `docs/draw/README.md` section 6. Say the two groups apart, never as one number.
+> So, can it learn a protocol that nobody planned for? If I pick one myself, you should not believe me. So I did not pick. An open-source logic analyzer, called sigrok, has a hundred and thirty decoders. Written rules left thirty-seven. I published only the fingerprint of that list. I froze the hardware. Then I opened the list. All thirty-seven pass **(n)**, with new programs, and no change to the chip. After that I took the rest, in an order set by a public random number. Of nineteen new signal formats, sixteen pass **(n)**. Of fifty-six command sets for real parts, fifty-five **(n)**.
 
-| Shot | Asset | Seconds |
-|---|---|---|
-| The page: 130 names, the rules strike them out one after another, 37 are sealed, then each one passes | `exam.webm` | 25 |
-| The rest of the catalogue: 16 of 19 and 55 of 56 | `draw.png` | 13 |
+Say the last two groups apart, never as one number.
 
-## 3. Why it can (1:10 to 1:30)
+## 5. Breakpoints for wires
 
-> Four small engines run the programs, with exact timing. Two lanes do the work on every bit: checksums, stuffing, line codes, clock recovery. Nothing in there knows a protocol. And it is a real layout. It fills the largest size this shuttle offers, meets sixty megahertz in the slowest corner, and passes the fabrication checks.
+> What I missed most was a debugger for the wire itself. On an I2C bus, a slow device may hold the clock, and the other side has to wait. So the chip goes in the middle, and can hold both. Here, Linux asks a monitor for its name. GDB stops the bus at each letter, and changes it. And Linux reads: GDB was here. That is Linux's own driver, a monitor from QEMU, and a standard GDB. It works on a serial line, too. One machine types: delete everything. Three letters change on the way, and the other one lists the files instead. And the line of code? A script wrote a hundred random C programs. GDB named the right line for all but six of more than three thousand bytes **(n)**.
 
-| Shot | Asset | Seconds |
-|---|---|---|
-| Block diagram, highlight engines, then lanes | `chameleon-block.png` | 11 |
-| Slow zoom from the whole die to the SRAM edge | `die.png` | 9 |
+## 6. How it works
 
-## 4. It pauses other devices (1:30 to 2:08)
+> Inside are four small engines, and they take turns on one memory. They count, compare, wait, load and store, with exact timing. Two lanes do the work on every bit: checksums, stuffing, line codes, clock recovery. A crossbar connects them to the pins. Nothing in there knows a protocol. And it is a real layout. Thirty-nine thousand cells, in the largest size this shuttle offers. It meets sixty megahertz in the slow corner, and passes the fabrication checks.
 
-> Now a bus where I wrote neither end. Linux asks a monitor for its name. I stop at each letter, and change it. And Linux says: the monitor is called, GDB was here. That is Linux's own driver, a monitor that is part of QEMU, and a standard copy of GDB. It works on a serial line too. A laptop types: delete everything. I change three letters, and the server lists the files instead. And the line of code? I let a script write a hundred random C programs. GDB found the right line for all but six of more than three thousand bytes **(n)**.
+## 7. Agents that check each other
 
-| Shot | Asset | Seconds |
-|---|---|---|
-| Linux on the left, GDB on the right. The bus stops at about 7 s, the last letter changes at 17 s, `GDB was here` comes at 18 s. The long waits are cut, and the picture says so | `monitor.webm` | 19 |
-| The page: `rm -rf /data` stops, three letters change, `ls -rl /data` goes on | `line.webm` | 9 |
-| 100 random programs, 3,358 of 3,364 bytes ([results](../wire-to-code/lines/results.txt)) | `lines.png` | 10 |
+> AI agents wrote the code, and I made the decisions. So who checks the AI? My rule was: whoever builds a part does not get to approve it. One agent wrote the hardware. A second wrote a model of the same chip, and never read the hardware. They agree on a hundred and twenty-two million random clocks **(n)**. Then a script broke the hardware around the engines, in five hundred and twenty-seven places, one at a time. A proof caught every one **(n)**. And agents who had not opened the finished programs wrote new tests for them. Together with data sheets and other judges, they found sixty-eight mistakes **(n)**. One was in a program that Linux had been happy with. Sixty-six are fixed, and two are written down as limits.
 
-## 5. No lab, so I built one (2:08 to 2:34)
+## 8. Try it
 
-> I am a first-year student, and I could not pay for a lab bench. So everything here is simulation, and I built the bench from software that I did not write. It has never heard of my chip. Linux finds a USB keyboard, and reads what it types. It is the chip. Linux pings it over Ethernet, and the chip answers by itself, five hundred and eight times out of five hundred and eight **(n)**.
-
-| Shot | Asset | Seconds |
-|---|---|---|
-| Linux log, stop on `RESULT typed 'chameleon typed this'` | `h1.webm` | 13 |
-| Linux pings the chip, stop on `500 received, 0% packet loss` | `h4.webm` | 13 |
-
-## 6. Agents that check each other (2:34 to 3:09)
-
-> AI agents wrote the code. So who checks the AI? I split them. One agent wrote the hardware. A second wrote a model of the same chip, and was never allowed to read the hardware. The two agree on a hundred and twenty-two million random clocks **(n)**. Then I broke the hardware around the engines on purpose, in five hundred and twenty-seven places, one at a time. A proof caught every one **(n)**. And other agents went over the finished programs. They found sixty-eight mistakes **(n)**, one of them in a program that Linux had been happy with. All of it is on record.
-
-| Shot | Asset | Seconds |
-|---|---|---|
-| Verification flow | `verification.png` | 19 |
-| Scroll through the V rows in `docs/ai-log.md`, stop on V-42 (bug B-02) | `page-ailog.webm` | 16 |
-
-## 7. Try it (3:09 to 3:27)
-
-> If you have a minute, open the page, and pause a bus in your browser. It is the actual hardware description, compiled to JavaScript. If you have ten, open the evidence page. It lists every claim I made here, and what each check does not prove. Thanks for watching.
-
-| Shot | Asset | Seconds |
-|---|---|---|
-| A visitor stops the bus on the page and types 42 | `stop.webm` | 9 |
-| Scroll the evidence page to the "Does not check" column | `page-evidence.webm` | 9 |
+> I still have no lab. What I have is a chip that learned thirty-seven protocols I did not pick, and how to set a breakpoint on a wire. You can stop a bus yourself, in your browser. That page runs the actual hardware design, compiled to JavaScript. And the evidence page lists the claims of this video, with what each check does not prove. Thanks for watching.
 
 ## Things not to say
 

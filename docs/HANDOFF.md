@@ -61,7 +61,7 @@ The breakpoint demo with the USB keyboard (`demos/usb-break`) can fail on a busy
 ### 4. The owner's part
 
 - Read the write-up.
-- Record the voice for the video ([SCRIPT.md](../demos/video/SCRIPT.md)). The numbers to check are marked **(n)**.
+- Record the voice for the video, `1.wav` to `8.wav` ([SCRIPT.md](../demos/video/SCRIPT.md)). The pictures follow the voice, so any pace works. The numbers to check are marked **(n)**.
 - Submit through the form, from [submission-form.md](submission-form.md).
 
 ### 5. Before submitting
