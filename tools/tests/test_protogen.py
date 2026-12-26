@@ -109,6 +109,10 @@ def test_the_thousand_are_the_ones_of_the_beacon():
     subprocess.run([sys.executable, str(folder / 'round.py'), '--check'], check=True)
     key = json.loads((folder / 'beacon.json').read_text())['randomness']
     assert f"THOUSAND = '{key}'" in (root / 'playground/web/invent.js').read_text()
+    rows = json.loads((folder / 'results.json').read_text())['rows']
+    good, bad, no = (sum(r['result'] == kind for r in rows) for kind in ('pass', 'fail', 'refused'))
+    assert f'{good} run, {bad} fail and {no} are too fast' in (root / 'playground/web/index.html').read_text()
+    assert f'{no} of 1,000 protocols were too fast' in (root / 'playground/web/invent.js').read_text()
 
 
 def test_example_for_readers():

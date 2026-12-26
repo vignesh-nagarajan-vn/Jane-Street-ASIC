@@ -71,7 +71,7 @@ function start() {
     svg.parentElement.scrollLeft = 0;
     if (data.refused) {
       say('Does not fit this chip', true);
-      return out.append(line('Reason', data.refused), line('What now', 'The grey line is what the data sheet asks for. About one protocol in seventeen is too fast.'));
+      return out.append(line('Reason', data.refused), line('What now', 'The grey line is what the data sheet asks for. In the test, 73 of 1,000 protocols were too fast.'));
     }
     say('The chip speaks');
     out.append(line('Program', `${data.size} of 1,024 words, compiled in ${Math.max(1, Math.round(data.took))} ms`),

@@ -317,7 +317,7 @@ async function others(browser, name, options) {
   pass(`${name}: the breakpoint, the serial line, the USB section and the four examples still work`);
 }
 
-// Invented protocols: the words in the box, one of the thousand, one that does not fit.
+// Invented protocols: the words in the box, two of the thousand, one that does not fit.
 async function invented(browser, name, options) {
   const p = await page(browser, options);
   await p.locator('#inventform').scrollIntoViewIfNeeded();
@@ -325,23 +325,23 @@ async function invented(browser, name, options) {
   const done = () => p.waitForFunction(() => /twice|fit|wrong|failed|not start/.test(document.getElementById('inventstate').textContent), null, {timeout: 40_000});
   await done();
   const seen = {};
-  for (const words of [null, 'quiet comet', '7', TOO_FAST]) {
+  for (const words of [null, 'quiet comet', '8', '7', TOO_FAST]) {
     if (words) {
       await p.evaluate(() => { document.getElementById('inventstate').textContent = '-'; });
       await p.fill('#inventwords', words);
       await p.click('#inventform button[type=submit]');
       await done();
     }
-    const fits = words !== TOO_FAST;
+    const fits = words !== TOO_FAST && words !== '7';       // 7 and 8 as in docs/random-protocols/results.json
     assert.equal(await state(), fits ? 'Sent and heard, twice' : 'Does not fit this chip', words);
     const facts = await p.textContent('#inventresult');
     assert.match(facts, fits ? /every chip as the data sheet wants it/ : /^Reasonspeed: /);
     seen[await p.textContent('#inventsheet')] = true;
     await p.fits();
   }
-  assert.equal(Object.keys(seen).length, 4, 'other words, another protocol');
+  assert.equal(Object.keys(seen).length, 5, 'other words, another protocol');
   await p.close2();
-  pass(`${name}: three invented protocols, sent and heard, and one that is refused`);
+  pass(`${name}: three invented protocols, sent and heard, and two that are refused`);
 }
 
 (async () => {
