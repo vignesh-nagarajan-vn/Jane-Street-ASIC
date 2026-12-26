@@ -64,6 +64,13 @@ One script that connects the chip's RTL to parts and software we did not write. 
 - [x] A log per run (`.bench/`), and a page that says what a bench in simulation does not prove ([bench](bench.md)).
 - [x] First use: the breakpoint demo of section 1, with Linux in QEMU on a virtio I2C adapter. Its sensor and EEPROM are still our own models.
 
+## 2a. Protocols That Nobody Chose
+
+- [x] 1,000 random protocols from a public number, compiled and run on the RTL: 927 pass, 0 fail, 73 refused as too fast ([random-protocols/README.md](random-protocols/README.md), D-56, 2026-12-26).
+- [x] Ten of them on the routed netlist.
+- [x] **Invent a protocol** on the website.
+- [ ] Not planned: a second wire, or answers inside a frame.
+
 ## 3. Fix the Ten Open Faults
 
 - [x] FV-12 to FV-21 ([findings](firmware-verification.md)): all ten fixed.

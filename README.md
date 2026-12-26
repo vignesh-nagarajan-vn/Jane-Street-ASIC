@@ -23,14 +23,15 @@ Chameleon sits on that wire and on the debug port of the processor. It pauses th
   <img src="docs/images/wire-to-code.svg" width="800" alt="Three steps. On the wire, the memory chip answers 21 where 80 should be, and the chip holds the clock. Now, update_alarm at thermostat.c line 37 reads it. Before, log_reading at line 30 wrote it, as the third entry in a log for two.">
 </p>
 
-**[Find the line in your browser](https://vigneshnagarajan.me/Chameleon-ASIC/)** · **[Pause a bus](https://vigneshnagarajan.me/Chameleon-ASIC/#stop)** · **[Write a protocol for the chip](https://vigneshnagarajan.me/Chameleon-ASIC/#try)** · **[Check the claims](docs/evidence.md)**
+**[Find the line in your browser](https://vigneshnagarajan.me/Chameleon-ASIC/)** · **[Pause a bus](https://vigneshnagarajan.me/Chameleon-ASIC/#stop)** · **[Invent a protocol](https://vigneshnagarajan.me/Chameleon-ASIC/#invent)** · **[Write a protocol for the chip](https://vigneshnagarajan.me/Chameleon-ASIC/#try)** · **[Check the claims](docs/evidence.md)**
 
-## In Six Numbers
+## In Seven Numbers
 
 | | |
 |---|---|
 | **37 of 37** | protocols from a sealed list pass. I opened the list after the hardware was frozen ([rules and results](docs/prereg.md)) |
 | **0** | lines of hardware changed since that freeze: `git diff rtl-freeze-2 -- hw src` prints nothing |
+| **927 of 1,000** | protocols that a public random number invented run on the simulated chip, sender and receiver, with programs from a compiler. It refuses the other 73 as too fast. None fails ([rules and results](docs/random-protocols/README.md), [invent one](https://vigneshnagarajan.me/Chameleon-ASIC/#invent)) |
 | **233** | instruction words on the chip make the debugger above. Nothing in the hardware was made for it ([how it works](demos/wire-to-code/README.md)) |
 | **3,358 of 3,364** | bytes on the bus, in 100 random C programs, traced to the right line of code ([how](demos/wire-to-code/README.md#random-programs)) |
 | **122.9 million** | random clocks on which the engine core matches a model by an agent that never read the RTL |

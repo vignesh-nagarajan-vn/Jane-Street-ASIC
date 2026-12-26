@@ -50,6 +50,10 @@ I never add these numbers. The second group is mostly new host data, and 8 of th
 
 **One I had given up on.** An earlier version of this page said that the chip cannot receive 10BASE-T Ethernet. It has three clocks for each half bit, and clock recovery needs four. A register setting got around it: every edge restarts the bit timer, and Manchester code has an edge in every bit. A search over every state of the receiver then proved the margin. No bit is lost if each edge stays within 8.3 ns of its place ([timing proof](../formal/timing/README.md)).
 
+**Then nobody chose at all.** A list and a catalogue still hold protocols that somebody wrote down. So I let a public random number invent 1,000 that never existed: their line code, framing, checksum and speed. A compiler turns each data sheet into a sender and a receiver for the chip. I pushed the rules and the compiler 17 minutes before the number existed ([rules and results](random-protocols/README.md)).
+
+**927 of the 1,000 run, and none fails.** The compiler refuses the other 73, because their receiver would be too slow for the line. A judge, also mine, that shares only the data sheet with the compiler checks every edge on the wire. Ten real protocols go through the same compiler, and sigrok reads them. The space is mine, though: one wire, one direction, no answer within a frame. You can [invent one](https://vigneshnagarajan.me/Chameleon-ASIC/#invent) from any words, and the chip in your browser speaks it.
+
 What a pass does not mean: a decoder can be more tolerant than a standard. And 19 of the 37 programs use loads or stores, which were specified before the hash but built right after it, before the freeze. The sessions that built them were not given the list. That rests on my word.
 
 ## 3. Breakpoints for Wires

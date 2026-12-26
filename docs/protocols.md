@@ -95,6 +95,18 @@ Through a lane, from [programs/lane_uart](../programs/lane_uart/lane_uart_tx.cha
 .wrap
 ```
 
+## Protocols That a Number Invented
+
+A compiler in [tools/chameleon/protogen](../tools/chameleon/protogen/__init__.py) writes the sender and the receiver of a one-wire protocol from its data sheet. A public random number drew 1,000 such data sheets: 927 run on the RTL, 0 fail and 73 are refused as too fast ([random-protocols/README.md](random-protocols/README.md), [explainer](explainers/24-random-protocols.md)). They count nowhere else on this page.
+
+To make a protocol of your own, change [example.json](random-protocols/example.json). The first command prints its two programs and needs only Python 3. The second sends and receives frames on the chip's RTL and needs Verilator:
+
+```bash
+cd tools
+python3 -m chameleon.protogen.compiler ../docs/random-protocols/example.json
+python3 -m chameleon.protogen.bench ../docs/random-protocols/example.json
+```
+
 ## Lane Settings per Protocol
 
 Nothing in a lane names a protocol. Each column below is a register setting. The rows are the design matrix, not a list of what is built. For the programs that are built, a script reads the settings back from the assembled code and the test's register writes ([lane-matrix.md](lane-matrix.md)).

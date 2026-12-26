@@ -336,6 +336,15 @@ def rows(ci):
             'programs: data sheets showed faults in five programs that had passed. '
             + ('Some of these are simple, such as a pulse or the state of parallel lines'
                if group == 'a' else 'Most of these are host data on a program that existed')))
+    page = 'docs/random-protocols/README.md'
+    good, of, bad, no = find(page, r'\*\*([\d,]+) of ([\d,]+) pass\. (\d+) fail\. (\d+) are refused\.\*\*').groups()
+    neutral.append((
+        'A compiler makes protocols run that a public random number invented',
+        f'{good} of {of} run at RTL, {bad} fail, {no} are refused before the run as too fast. '
+        'Ten of them also pass on the routed netlist',
+        '[random-protocols/README.md](random-protocols/README.md), written by `round.py` from CI',
+        'One wire, one direction, no answer inside a frame. The space of protocols, the compiler '
+        'and the judge are ours; sigrok reads ten real protocols from the same compiler'))
 
     demo = ci.get('demos')
     seen = link(demo) + ', ' if demo else ''
