@@ -951,7 +951,7 @@ What Claude Code cannot do: test real silicon or physical boards, make the judgm
 
 **Random protocols, 2026-12-26 (D-56).** No change to `hw/` or `src/`. Rules, draw, compiler and judge were pushed at 20:06 UTC (`379a16e`), the number appeared at 20:24 UTC.
 
-- **Result:** 927 of 1,000 pass at RTL, 0 fail, 73 are refused as too fast ([run 52001653000](https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/actions/runs/52001653000)). The control was noticed 191 times of 191. sigrok reads ten real protocols from the same compiler. Ten of the random ones also pass on the routed netlist ([run 52004404242](https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/actions/runs/52004404242)).
+- **Result:** 927 of 1,000 pass at RTL, 0 fail, 73 are refused as too fast ([run 52001653000](https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/actions/runs/52001653000)). The control was noticed 191 times of 191. sigrok reads ten real protocols from the same compiler. Ten more rounds of each, 9,270 in all, found no failure ([run 52005777444](https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/actions/runs/52005777444)). Ten of the random ones also pass on the routed netlist ([run 52004404242](https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/actions/runs/52004404242)).
 - **Website:** the section **Invent a protocol** makes a protocol from any words, and the chip in the page speaks it.
 - **Pages:** [random-protocols](random-protocols/README.md), [explainer 24](explainers/24-random-protocols.md), a seventh number on the README, two paragraphs in section 2 of the write-up.
 

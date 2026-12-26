@@ -341,7 +341,7 @@ def rows(ci):
     neutral.append((
         'A compiler makes protocols run that a public random number invented',
         f'{good} of {of} run at RTL, {bad} fail, {no} are refused before the run as too fast. '
-        'Ten of them also pass on the routed netlist',
+        'Ten more rounds of each found no failure, and ten of them also pass on the routed netlist',
         '[random-protocols/README.md](random-protocols/README.md), written by `round.py` from CI',
         'One wire, one direction, no answer inside a frame. The space of protocols, the compiler '
         'and the judge are ours; sigrok reads ten real protocols from the same compiler'))
