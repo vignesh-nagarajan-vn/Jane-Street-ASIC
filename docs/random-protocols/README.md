@@ -61,3 +61,63 @@ What this does not show:
 
 - The space of protocols is ours. It has no second wire, no answer inside a frame, no collision and no analog level. The library has protocols with all of these except the last, written by hand.
 - It is a simulation of the RTL, not of the gates and not of a chip.
+
+<!-- results: written by round.py -->
+
+## 7. Results
+
+**927 of 1,000 pass. 0 fail. 73 are refused.**
+
+Randomness of round 35171092: `0457dd308d3e174ac74adeed65441ce39666db8883216cdb286645d115f99781`. Commit `379a16e`, [run 52001653000](https://github.com/vignesh-nagarajan-vn/Chameleon-ASIC/actions/runs/52001653000). All rows: [results.json](results.json).
+
+| Line code | Pass | Fail | Refused |
+|---|---|---|---|
+| NRZ | 108 | 0 | 4 |
+| NRZI | 86 | 0 | 6 |
+| Manchester | 89 | 0 | 3 |
+| Biphase | 79 | 0 | 6 |
+| Miller | 48 | 0 | 3 |
+| Two pulses | 189 | 0 | 33 |
+| Random state machine | 187 | 0 | 8 |
+| Random block code | 141 | 0 | 10 |
+
+| Chips a second | Pass | Fail | Refused |
+|---|---|---|---|
+| 10,000 to 100,000 | 365 | 0 | 0 |
+| 100,000 to 500,000 | 281 | 0 | 0 |
+| 500,000 to 1,000,000 | 119 | 0 | 0 |
+| 1,000,000 to 2,000,000 | 110 | 0 | 13 |
+| 2,000,000 to 3,000,000 | 34 | 0 | 27 |
+| 3,000,000 to 4,000,000 | 18 | 0 | 33 |
+
+- **Refused:** 73 for speed. The slowest of them has 1,429,474 chips a second.
+- **Damaged frames:** the judge refuses 834 of 927, and so does the chip. In the others no check covers the damage, and the chip reports what the judge reads.
+- **Memory:** 131 to 1014 of 1,024 words for both programs and their tables, half of them below 418.
+- **Control:** a changed data sheet was noticed in both directions 191 times of 191.
+
+The first two protocols that the number made:
+
+```text
+Protocol 1: 509,420 chips/s, line idles low, for 53 chips or more after a frame
+Head: 11111011111, a receiver looks for 11111011111
+Line code: 4b6b, 4 bits a symbol
+  state 0: 0000 = 111010, 0001 = 111101, 0010 = 010101, 0011 = 110111, 0100 = 011100, 0101 = 010001, 0110 = 001101, 0111 = 000111, 1000 = 011011, 1001 = 010010, 1010 = 100110, 1011 = 001010, 1100 = 001000, 1101 = 100011, 1110 = 001011, 1111 = 110000
+  const     8 bits, lsb first = 0x30
+  length   12 bits, msb first = units of payload + 3
+  const     8 bits, lsb first = 0x9D
+  payload   8 bits, msb first, 1 to 5 units
+  crc      28 bits, msb first, polynomial 0xD7F700F, from field 1 on, init 0x208E389, final XOR 0xFFFFFFF
+  const     8 bits, lsb first = 0xF9
+```
+
+```text
+Protocol 2: 15,901 chips/s, line idles high, for 145 chips or more after a frame
+Head: 010100001011100010100, a receiver looks for 00010100
+Line code: biphase, 1 bit a symbol
+  state 0: 0 = 10 (then 0), 1 = 11 (then 1)
+  state 1: 0 = 01 (then 1), 1 = 00 (then 0)
+  length   10 bits, lsb first = units of payload + 3
+  payload   7 bits, lsb first, 1 to 24 units
+  crc      21 bits, msb first, polynomial 0x1457CB, from field 1 on, init 0x27AE7, final XOR 0x6EBB5
+  const     1 bits, lsb first = 0x0
+```
